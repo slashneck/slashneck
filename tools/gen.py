@@ -8,7 +8,7 @@ USER = "slashneck"
 
 C = dict(bg="#07070a", panel="#0b0a0f", ink="#d9d2c5", dim="#6f6a62",
          rust="#c14a2a", rusthi="#e2532e", amber="#d99a4e",
-         teal="#4fb3a8", violet="#8a6bb0", steel="#6b8fb8", moss="#79a35c", lemon="#ddc74f", rose="#c0608f",
+         teal="#4fb3a8", violet="#8a6bb0", steel="#6b8fb8", moss="#79a35c", lemon="#ddc74f", rose="#c0608f", crimson="#c2455a", cyan="#49a6c8",
          ghost="#57525e", line="#1d1b23")
 
 MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace"
@@ -39,8 +39,8 @@ CARDS = [
               "screen capture that stays out of the way."],
        lang="c#", tag="UPDATES ONLY"),
   dict(slug="cargo", repo="Cargo", layer="05", accent=C["steel"],
-       lines=["after effects projects, neatly packed.",
-              "opens .aep files without after effects."],
+       lines=["projects, neatly packed.",
+              "every file an .aep or .flp actually uses."],
        lang="javascript", tag="UPDATES ONLY"),
   dict(slug="bettercomfy", repo="BetterComfy", layer="06", accent=C["moss"],
        lines=["comfyui, without a single node to wire.",
@@ -54,6 +54,14 @@ CARDS = [
        lines=["a true shuffle for your soundcloud.",
               "merge playlists, every song once."],
        lang="c#", tag="ONLINE"),
+  dict(slug="mangacut", repo="MangaCut", layer="09", accent=C["crimson"],
+       lines=["manga pages, brought to life.",
+              "panels, animation, voices and sound."],
+       lang="python", tag="OPT-IN ONLINE"),
+  dict(slug="tether", repo="Tether", layer="10", accent=C["cyan"],
+       lines=["one camera for every app.",
+              "your phone, over usb or your own wi-fi."],
+       lang="rust", tag="UPDATES ONLY"),
 ]
 
 
@@ -283,7 +291,8 @@ def signal():
             tot[k] = tot.get(k, 0) + v
     total = sum(tot.values()) or 1
     order = sorted(tot.items(), key=lambda kv: -kv[1])
-    pal = [C["rust"], C["teal"], C["amber"], C["violet"], "#7a6f63", "#3f6f8f", "#9c5b7a"]
+    pal = [C["rust"], C["teal"], C["amber"], C["violet"], C["moss"], C["steel"],
+           C["rose"], C["lemon"], C["cyan"], C["crimson"], "#7a6f63"]
     bx, bw, by, bh = 24, W - 48, 46, 13
     segs, keys, x, delay = [], [], float(bx), 0.0
     for i, (name, n) in enumerate(order):
@@ -294,15 +303,19 @@ def signal():
                     '</rect>' % (x, by, bh, pal[i % len(pal)], w, delay))
         x += w
         delay += 0.09
-    kx = float(bx)
+    kx, krow = float(bx), 0
     for i, (name, n) in enumerate(order):
         lbl = "%s %.1f%%" % (name.lower(), 100 * n / total)
-        if kx + 26 + len(lbl) * 6.2 > W - 24:
-            break  # label every segment that fits; never leave a labelled gap
+        kw = 26 + len(lbl) * 6.2
+        if kx + kw > W - 24:          # wrap, so every segment keeps its label
+            krow += 1
+            kx = float(bx)
+        ky = by + 29 + krow * 16
         keys.append('<rect x="%.0f" y="%d" width="7" height="7" fill="%s" opacity=".92"/>'
                     '<text x="%.0f" y="%d" font-size="10" letter-spacing="1" fill="%s">%s</text>'
-                    % (kx, by + 29, pal[i % len(pal)], kx + 13, by + 36, C["dim"], lbl))
-        kx += 26 + len(lbl) * 6.2
+                    % (kx, ky, pal[i % len(pal)], kx + 13, ky + 7, C["dim"], lbl))
+        kx += kw
+    H += krow * 16               # grow the panel to fit the extra key rows
     return '''%s<style>text{font-family:%s}</style>%s
 <rect width="%d" height="%d" fill="%s"/>
 <text x="24" y="26" font-size="10.5" letter-spacing="3" fill="%s">SIGNAL  //  what the machine is speaking</text>
