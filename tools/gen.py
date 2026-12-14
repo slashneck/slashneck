@@ -8,7 +8,7 @@ USER = "slashneck"
 
 C = dict(bg="#07070a", panel="#0b0a0f", ink="#d9d2c5", dim="#6f6a62",
          rust="#c14a2a", rusthi="#e2532e", amber="#d99a4e",
-         teal="#4fb3a8", violet="#8a6bb0", steel="#6b8fb8", moss="#79a35c", lemon="#ddc74f", rose="#c0608f", crimson="#c2455a", cyan="#49a6c8",
+         teal="#4fb3a8", violet="#8a6bb0", steel="#6b8fb8", moss="#79a35c", lemon="#ddc74f", rose="#c0608f", crimson="#c2455a", cyan="#49a6c8", indigo="#6f74cc", orchid="#b45fc0", spring="#5fb87a",
          ghost="#57525e", line="#1d1b23")
 
 MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace"
@@ -62,6 +62,25 @@ CARDS = [
        lines=["one camera for every app.",
               "your phone, over usb or your own wi-fi."],
        lang="rust", tag="UPDATES ONLY"),
+  dict(slug="karuta", repo="KarutaCompanion", name="karuta companion", layer="11",
+       accent=C["indigo"],
+       lines=["your karuta collection, on your desktop.",
+              "import k!sheet, then browse, sort, plan."],
+       lang="windows", tag="UPDATES ONLY"),
+  dict(slug="kazoo", repo="Kazoo", layer="12", accent=C["orchid"],
+       lines=["a soundboard for discord and the rest.",
+              "its own virtual mic. nothing to route."],
+       lang="c#", tag="UPDATES ONLY"),
+  dict(slug="buffer", repo="chronic-buffer", name="buffer", layer="13",
+       accent=C["spring"],
+       lines=["a little browser toolbox, a box per tool.",
+              "no account. only image search leaves."],
+       lang="javascript", tag="OPT-IN ONLINE"),
+  # the empty slot. no repo behind it yet — that's the point.
+  dict(slug="soon", repo="untitled", layer="14", accent=C["ghost"], ghost=True,
+       lines=["something is already running here.",
+              "it hasn't been given a name yet."],
+       lang="--", tag="SOON"),
 ]
 
 
@@ -226,7 +245,7 @@ def card(c):
     a = c["accent"]
     g = c.get("ghost", False)
     size = human(sum(LANGS.get(c["repo"], {}).values()))
-    name = c["repo"].lower()
+    name = c.get("name", c["repo"].lower())
     tagw = len(c["tag"]) * 6.6 + 16
     p = []
 

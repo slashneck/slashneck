@@ -2,7 +2,7 @@
   "BetterComfy": {
     "C#": 32621,
     "PowerShell": 5990,
-    "Python": 1183168
+    "Python": 1224064
   },
   "Cargo": {
     "C#": 43159,
@@ -10,6 +10,15 @@
     "HTML": 1024,
     "JavaScript": 440349,
     "PowerShell": 5374
+  },
+  "KarutaCompanion": {},
+  "Kazoo": {
+    "C#": 258114,
+    "CSS": 32316,
+    "HTML": 7166,
+    "JavaScript": 75933,
+    "PowerShell": 3627,
+    "Python": 11744
   },
   "Lemonade": {
     "C#": 32681,
@@ -35,23 +44,28 @@
   },
   "Precut-Pro": {},
   "Riffle": {
-    "C#": 289723,
+    "C#": 304751,
     "HTML": 12843,
     "JavaScript": 6031,
     "PowerShell": 3768
   },
   "Snappy": {
-    "C#": 677513,
-    "CSS": 365496,
-    "HTML": 33979,
-    "JavaScript": 1492705,
+    "C#": 752976,
+    "CSS": 381630,
+    "HTML": 35194,
+    "JavaScript": 1584117,
     "PowerShell": 7479,
     "Python": 4492
   },
   "Tether": {
-    "C#": 38068,
-    "Kotlin": 45595,
-    "PowerShell": 16558,
-    "Rust": 190583
+    "C#": 38903,
+    "Kotlin": 45882,
+    "PowerShell": 16705,
+    "Rust": 222927
+  },
+  "chronic-buffer": {
+    "CSS": 30773,
+    "HTML": 46615,
+    "JavaScript": 143055
   }
 }
